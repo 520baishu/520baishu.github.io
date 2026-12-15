@@ -1,0 +1,113 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0706">
+<title>松影平安夜 · 圣诞小屋</title>
+<link rel="stylesheet" href="/cottage.css?v=3">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+
+<!-- 左上：壁纸时钟 -->
+<div id="wpClock" class="wp-clock">
+  <div id="wpDate" class="wp-date">12 月 25 日 · 周五 · 平安夜</div>
+  <div id="wpTime" class="wp-time">20:25</div>
+</div>
+
+<!-- 右上：墙色（也是全场景材质三选） -->
+<div id="palette" role="group" aria-label="墙色">
+  <span class="paint-caption">墙色</span>
+  <label title="冬青绿"><input type="radio" name="paint" value="holly" aria-label="冬青绿" checked><i style="--sample:#547c70"></i></label>
+  <label title="玫瑰陶土"><input type="radio" name="paint" value="clay" aria-label="玫瑰陶土"><i style="--sample:#ae786d"></i></label>
+  <label title="燕麦奶油"><input type="radio" name="paint" value="oat" aria-label="燕麦奶油"><i style="--sample:#d3c3a3"></i></label>
+</div>
+
+<div id="hoverTip" class="hover-tip"></div>
+<div id="toast" class="toast hidden"></div>
+
+<!-- 彩蛋抽屉 -->
+<aside id="eggDrawer" class="egg-drawer hidden">
+  <div class="drawer-header">
+    <div>
+      <h3>🎁 小屋里的可爱彩蛋</h3>
+      <p>点、拖、滚都能玩（已发现 <span id="eggCount">0</span>/<span id="eggTotal">20</span>）</p>
+    </div>
+    <button id="eggClose" class="icon-btn" type="button" title="关闭">✕</button>
+  </div>
+  <ul id="eggList" class="egg-list"></ul>
+</aside>
+
+<!-- 底部主控栏 -->
+<div id="dock" class="control-dock"></div>
+
+<!-- 茶几特写：子视图 -->
+<nav id="tableShelf" hidden aria-label="茶几上的玩具">
+  <button data-view="table">整桌</button>
+  <button data-view="carousel">木马</button>
+  <button data-view="book">立体书</button>
+  <button data-view="nutcracker">胡桃夹子</button>
+  <button data-view="heartbox">爱心盒</button>
+  <button data-view="cookies">曲奇</button>
+</nav>
+<button id="exitTable" class="exit-table-btn hidden" type="button">↩ 返回全景 <kbd>ESC</kbd></button>
+
+<button id="restoreUi" class="restore-pill hidden" type="button">✨ 交互菜单</button>
+
+<!-- 收集齐了 -->
+<div id="finale" hidden>
+  <div class="finale-card">
+    <div class="finale-star">✦</div>
+    <h2>这间屋子的彩蛋，你都摸过一遍了</h2>
+    <p>炉火、灯串、窗外的极光、桌上一整排玩具——<br>它们替你把这晚留在了屋里。</p>
+    <button id="finaleClose" type="button">再待一会儿</button>
+  </div>
+</div>
+
+<!-- 爱心密码盒 -->
+<div id="heartDlg" hidden>
+  <div class="heart-card">
+    <div class="heart-head">
+      <h3>💌 爱心密码盒</h3>
+      <p>放一张照片、写一句话，再设一个纪念日密码，就能生成一张能寄出去的明信片。</p>
+    </div>
+    <label class="heart-photo">
+      <input id="heartPhoto" type="file" accept="image/*">
+      <span>＋ 放一张照片</span>
+    </label>
+    <img id="heartPhotoPreview" alt="" hidden>
+    <label class="heart-field">
+      <span>想对他说的一句话</span>
+      <textarea id="heartText" rows="3" maxlength="120" placeholder="这间屋子替你留了一整晚的灯。"></textarea>
+    </label>
+    <label class="heart-field">
+      <span>纪念日密码（4 位，可不填）</span>
+      <input id="heartPass" type="text" inputmode="numeric" maxlength="8" placeholder="1225">
+    </label>
+    <div class="heart-row">
+      <button id="heartCancel" class="heart-btn ghost" type="button">先合上盒子</button>
+      <button id="heartMake" class="heart-btn primary" type="button">生成明信片</button>
+      <button id="heartMakeClose" class="heart-btn ghost" type="button">好了</button>
+    </div>
+  </div>
+</div>
+
+<input id="photoFile" type="file" accept="image/*" multiple hidden>
+
+<div id="loading"><span>正在点亮小屋</span><i></i></div>
+
+<script>
+window.addEventListener('error', function (e) {
+  var l = document.getElementById('loading');
+  if (!l) return;
+  l.classList.remove('gone');
+  l.innerHTML = '<pre style="color:#ff9b9b;font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;max-width:90vw;text-align:left">' +
+    (e.message || 'error') + '\n@ ' + (e.filename || '') + ':' + (e.lineno || '') + '</pre>';
+}, true);
+</script>
+<script type="module" src="/cottage.js?v=13"></script>
+</body>
+</html>

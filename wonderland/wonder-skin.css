@@ -1,0 +1,44 @@
+/* 拾光圣诞树 · 圣诞奇境（第六个按钮）精简皮肤
+   目的：这一层只保留拾光圣诞树里“没有”的玩法，
+   与主页重复的入口（圣诞来信 / 圣诞音乐 / 许愿放灯）在这里收起。 */
+
+/* —— 与主页重复的功能入口：收起 —— */
+#letter-toggle,
+#music-toggle,
+#wish-modal-toggle {
+  display: none !important;
+}
+
+/* —— 被收起按钮后，顶部工具条留白收紧，避免右侧空一截 —— */
+@media (min-width: 900px) {
+  #experience > header nav {
+    gap: 12px;
+  }
+}
+
+/* —— 进入奇境时的一次性小提示（自动消失，不挡操作） —— */
+#wonder-enter-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 6.4vmin;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  padding: 0.62em 1.15em;
+  border-radius: 999px;
+  font-size: clamp(11px, 1.35vmin, 14px);
+  letter-spacing: 0.14em;
+  color: rgba(255, 244, 224, 0.94);
+  background: rgba(18, 26, 22, 0.62);
+  border: 1px solid rgba(240, 214, 156, 0.34);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  animation: wonderHint 7.2s ease forwards;
+}
+
+@keyframes wonderHint {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  10%, 78% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -6px); }
+}
